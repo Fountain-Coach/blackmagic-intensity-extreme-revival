@@ -1,0 +1,52 @@
+date=2026-12-14T13:33:09+00:00 hostname=silvermac kernel=6.8.0-139-generic
+measurement_file=/home/bene/fcis-audio/measurements/20261214T133309Z-capture-stability.txt
+mode=ALSA-capture-only data=metrics-only raw_audio_saved=0 playback=disabled blackmagic=untouched
+initial_capture_mixer:
+Simple mixer control 'Capture',0
+  Capabilities: cvolume cswitch
+  Capture channels: Front Left - Front Right
+  Limits: Capture 0 - 63
+  Front Left: Capture 0 [0%] [-51.00dB] [off]
+  Front Right: Capture 0 [0%] [-51.00dB] [off]
+phase=usb_48k_20s
+device=hw:0,0 mode=capture rate=48000 channels=2 pcm=S16_LE elapsed_s=20.006 sampled_frames=960000 effective_frames_per_s=47984.9 xruns=0 wait_timeouts=0 period_frames=256 buffer_frames=1024 stored_audio_bytes=0
+channel=0 rms_dbfs=-79.623 dc_counts=-0.492 peak_counts=16 clipped=0 zero=109868
+channel=1 rms_dbfs=-80.009 dc_counts=-0.498 peak_counts=15 clipped=0 zero=114604
+status=sample_capture_observed
+phase=cirrus_enabled_temporary
+Simple mixer control 'Capture',0
+  Capabilities: cvolume cswitch
+  Capture channels: Front Left - Front Right
+  Limits: Capture 0 - 63
+  Front Left: Capture 32 [51%] [-19.00dB] [on]
+  Front Right: Capture 32 [51%] [-19.00dB] [on]
+phase=cirrus_96k_20s
+device=hw:1,0 mode=capture rate=96000 channels=2 pcm=S16_LE elapsed_s=20.002 sampled_frames=1919568 effective_frames_per_s=95970.7 xruns=0 wait_timeouts=0 period_frames=256 buffer_frames=1024 stored_audio_bytes=0
+channel=0 rms_dbfs=-67.557 dc_counts=-0.483 peak_counts=492 clipped=0 zero=641048
+channel=1 rms_dbfs=-61.734 dc_counts=-0.325 peak_counts=949 clipped=0 zero=654477
+status=sample_capture_observed
+phase=concurrent_usb_cirrus_48k_20s
+device=hw:1,0 mode=capture rate=48000 channels=2 pcm=S16_LE elapsed_s=20.002 sampled_frames=960001 effective_frames_per_s=47995.0 xruns=0 wait_timeouts=0 period_frames=256 buffer_frames=1024 stored_audio_bytes=0
+channel=0 rms_dbfs=-53.617 dc_counts=-0.512 peak_counts=32768 clipped=2 zero=463919
+channel=1 rms_dbfs=-53.749 dc_counts=-0.505 peak_counts=32768 clipped=1 zero=463985
+status=sample_capture_observed
+device=hw:0,0 mode=capture rate=48000 channels=2 pcm=S16_LE elapsed_s=20.004 sampled_frames=960000 effective_frames_per_s=47989.3 xruns=0 wait_timeouts=0 period_frames=256 buffer_frames=1024 stored_audio_bytes=0
+channel=0 rms_dbfs=-79.710 dc_counts=-0.486 peak_counts=17 clipped=0 zero=110861
+channel=1 rms_dbfs=-80.064 dc_counts=-0.489 peak_counts=16 clipped=0 zero=115130
+status=sample_capture_observed
+concurrent_usb_exit=0 concurrent_cirrus_exit=0
+TESTS_COMPLETED no_pcm_files_created=1
+RESTORE: Capture 0% nocap
+Simple mixer control 'Capture',0
+  Capabilities: cvolume cswitch
+  Capture channels: Front Left - Front Right
+  Limits: Capture 0 - 63
+  Front Left: Capture 0 [0%] [-51.00dB] [off]
+  Front Right: Capture 0 [0%] [-51.00dB] [off]
+RESTORE_VERIFY:
+Simple mixer control 'Capture',0
+  Capabilities: cvolume cswitch
+  Capture channels: Front Left - Front Right
+  Limits: Capture 0 - 63
+  Front Left: Capture 0 [0%] [-51.00dB] [off]
+  Front Right: Capture 0 [0%] [-51.00dB] [off]
