@@ -1,0 +1,80 @@
+date=2026-12-14T13:46:00+00:00 host=silvermac experiment=analog_1kHz_return
+playback_max_app_level_pcm=1500/32768 playback_duration_s=2 capture_duration_s=6
+no_raw_audio_stored=1 no_blackmagic_or_hdmi_output=1
+preflight_jacks
+numid=18,iface=CARD,name='Line Jack'
+  ; type=BOOLEAN,access=r-------,values=1
+  : values=on
+numid=19,iface=CARD,name='Headphone Jack'
+  ; type=BOOLEAN,access=r-------,values=1
+  : values=on
+Simple mixer control 'Auto-Mute Mode',0
+  Capabilities: enum
+  Items: 'Disabled' 'Enabled'
+  Item0: 'Enabled'
+preflight_original_controls
+Simple mixer control 'Master',0
+  Capabilities: pvolume pvolume-joined pswitch pswitch-joined
+  Playback channels: Mono
+  Limits: Playback 0 - 127
+  Mono: Playback 0 [0%] [-63.50dB] [off]
+Simple mixer control 'Capture',0
+  Capabilities: cvolume cswitch
+  Capture channels: Front Left - Front Right
+  Limits: Capture 0 - 63
+  Front Left: Capture 0 [0%] [-51.00dB] [off]
+  Front Right: Capture 0 [0%] [-51.00dB] [off]
+activating_capture_51_percent_and_master_72_percent_temp
+Simple mixer control 'Capture',0
+  Capabilities: cvolume cswitch
+  Capture channels: Front Left - Front Right
+  Limits: Capture 0 - 63
+  Front Left: Capture 32 [51%] [-19.00dB] [on]
+  Front Right: Capture 32 [51%] [-19.00dB] [on]
+Simple mixer control 'Master',0
+  Capabilities: pvolume pvolume-joined pswitch pswitch-joined
+  Playback channels: Mono
+  Limits: Playback 0 - 127
+  Mono: Playback 91 [72%] [-18.00dB] [on]
+BEGIN_SINGLE_BOUNDED_QUIET_TEST
+test=bounded_real_alsa_analog_return source=Cirrus_CS4206 data=aggregate_only pcm_saved_bytes=0 output_device=hw:1,0 input_device=hw:1,0
+rate=48000 output_left_tone_hz=1000 output_nominal_peak_pcm=1500 output_seconds=2 capture_seconds=6 capture_frames=288000 output_frames=96000 wall_seconds=6.012 capture_read_errors=0 playback_error=0
+window=0 channel=0 n=48000 rms_dbfs=-60.570 tone_1000hz_dbfs=-129.405 tone_amp_pcm=0.0111 peak=202 clipped=0
+window=0 channel=1 n=48000 rms_dbfs=-56.299 tone_1000hz_dbfs=-129.203 tone_amp_pcm=0.0114 peak=321 clipped=0
+window=1 channel=0 n=48000 rms_dbfs=-96.341 tone_1000hz_dbfs=-130.423 tone_amp_pcm=0.0099 peak=2 clipped=0
+window=1 channel=1 n=48000 rms_dbfs=-84.353 tone_1000hz_dbfs=-81.703 tone_amp_pcm=2.6934 peak=4 clipped=0
+window=2 channel=0 n=48000 rms_dbfs=-96.325 tone_1000hz_dbfs=-134.888 tone_amp_pcm=0.0059 peak=2 clipped=0
+window=2 channel=1 n=48000 rms_dbfs=-83.975 tone_1000hz_dbfs=-81.196 tone_amp_pcm=2.8552 peak=4 clipped=0
+window=3 channel=0 n=48000 rms_dbfs=-96.321 tone_1000hz_dbfs=-131.441 tone_amp_pcm=0.0088 peak=2 clipped=0
+window=3 channel=1 n=48000 rms_dbfs=-96.321 tone_1000hz_dbfs=-129.112 tone_amp_pcm=0.0115 peak=2 clipped=0
+window=4 channel=0 n=48000 rms_dbfs=-96.322 tone_1000hz_dbfs=-132.705 tone_amp_pcm=0.0076 peak=2 clipped=0
+window=4 channel=1 n=48000 rms_dbfs=-96.327 tone_1000hz_dbfs=-129.926 tone_amp_pcm=0.0105 peak=2 clipped=0
+window=5 channel=0 n=48000 rms_dbfs=-96.321 tone_1000hz_dbfs=-128.786 tone_amp_pcm=0.0119 peak=2 clipped=0
+window=5 channel=1 n=48000 rms_dbfs=-96.318 tone_1000hz_dbfs=-128.346 tone_amp_pcm=0.0125 peak=2 clipped=0
+left_baseline_1000hz_amp_pcm=0.0111 left_during_1000hz_amp_pcm=0.0059 ratio=0.53
+status=NO_MEASURABLE_RETURN_NO_AUDIO_FIDELITY_CLAIM
+END_SINGLE_BOUNDED_QUIET_TEST
+RESTORING_ORIGINAL_MASTER_AND_CAPTURE
+Simple mixer control 'Master',0
+  Capabilities: pvolume pvolume-joined pswitch pswitch-joined
+  Playback channels: Mono
+  Limits: Playback 0 - 127
+  Mono: Playback 0 [0%] [-63.50dB] [off]
+Simple mixer control 'Capture',0
+  Capabilities: cvolume cswitch
+  Capture channels: Front Left - Front Right
+  Limits: Capture 0 - 63
+  Front Left: Capture 0 [0%] [-51.00dB] [off]
+  Front Right: Capture 0 [0%] [-51.00dB] [off]
+AFTER_RESTORE
+Simple mixer control 'Master',0
+  Capabilities: pvolume pvolume-joined pswitch pswitch-joined
+  Playback channels: Mono
+  Limits: Playback 0 - 127
+  Mono: Playback 0 [0%] [-63.50dB] [off]
+Simple mixer control 'Capture',0
+  Capabilities: cvolume cswitch
+  Capture channels: Front Left - Front Right
+  Limits: Capture 0 - 63
+  Front Left: Capture 0 [0%] [-51.00dB] [off]
+  Front Right: Capture 0 [0%] [-51.00dB] [off]

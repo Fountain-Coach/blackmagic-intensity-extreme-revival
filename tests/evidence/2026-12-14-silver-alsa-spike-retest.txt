@@ -1,0 +1,26 @@
+date=2026-12-14T13:34:43+00:00 hostname=silvermac status=SPIKE_RETEST_NON_PLAYBACK
+Simple mixer control 'Capture',0
+  Capabilities: cvolume cswitch
+  Capture channels: Front Left - Front Right
+  Limits: Capture 0 - 63
+  Front Left: Capture 0 [0%] [-51.00dB] [off]
+  Front Right: Capture 0 [0%] [-51.00dB] [off]
+test_1=cirrus_solo_48k_15s
+device=hw:1,0 mode=capture rate=48000 channels=2 pcm=S16_LE elapsed_s=15.001 sampled_frames=719881 effective_frames_per_s=47990.4 xruns=0 wait_timeouts=0 period_frames=256 buffer_frames=1024 stored_audio_bytes=0
+channel=0 rms_dbfs=-91.516 dc_counts=-0.552 peak_counts=23 clipped=0 zero=347736
+channel=1 rms_dbfs=-89.178 dc_counts=-0.566 peak_counts=33 clipped=0 zero=349270
+status=sample_capture_observed
+test_2=cirrus_concurrent_usb_48k_15s
+device=hw:1,0 mode=capture rate=48000 channels=2 pcm=S16_LE elapsed_s=15.004 sampled_frames=720160 effective_frames_per_s=47996.3 xruns=0 wait_timeouts=0 period_frames=256 buffer_frames=1024 stored_audio_bytes=0
+channel=0 rms_dbfs=-96.334 dc_counts=-0.517 peak_counts=2 clipped=0 zero=348031
+channel=1 rms_dbfs=-96.332 dc_counts=-0.516 peak_counts=2 clipped=0 zero=348250
+status=sample_capture_observed
+device=hw:0,0 mode=capture rate=48000 channels=2 pcm=S16_LE elapsed_s=15.001 sampled_frames=719904 effective_frames_per_s=47989.9 xruns=0 wait_timeouts=0 period_frames=256 buffer_frames=1024 stored_audio_bytes=0
+channel=0 rms_dbfs=-79.741 dc_counts=-0.485 peak_counts=18 clipped=0 zero=83627
+channel=1 rms_dbfs=-80.055 dc_counts=-0.478 peak_counts=16 clipped=0 zero=86639
+status=sample_capture_observed
+exit_cirrus=0 exit_usb=0
+all_tests_completed=1 audio_saved=0 playback_attempted=0
+RESTORED_CIRRUS_CAPTURE:
+  Front Left: Capture 0 [0%] [-51.00dB] [off]
+  Front Right: Capture 0 [0%] [-51.00dB] [off]

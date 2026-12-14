@@ -1,0 +1,116 @@
+date=2026-12-14T13:46:59+00:00 host=silvermac experiment=analog_return_ABC
+NOTE previous tool v1 erroneously checked left input only; this checks both.
+OUTER_BOUNDS 3x6s capture 2s tone each, maximum app PCM=1500/32768
+JACK_PREFLIGHT
+numid=18,iface=CARD,name='Line Jack'
+  ; type=BOOLEAN,access=r-------,values=1
+  : values=on
+numid=19,iface=CARD,name='Headphone Jack'
+  ; type=BOOLEAN,access=r-------,values=1
+  : values=on
+PRE_MIXER
+Simple mixer control 'Master',0
+  Capabilities: pvolume pvolume-joined pswitch pswitch-joined
+  Playback channels: Mono
+  Limits: Playback 0 - 127
+  Mono: Playback 0 [0%] [-63.50dB] [off]
+Simple mixer control 'Capture',0
+  Capabilities: cvolume cswitch
+  Capture channels: Front Left - Front Right
+  Limits: Capture 0 - 63
+  Front Left: Capture 0 [0%] [-51.00dB] [off]
+  Front Right: Capture 0 [0%] [-51.00dB] [off]
+Simple mixer control 'Capture',0
+  Capabilities: cvolume cswitch
+  Capture channels: Front Left - Front Right
+  Limits: Capture 0 - 63
+  Front Left: Capture 32 [51%] [-19.00dB] [on]
+  Front Right: Capture 32 [51%] [-19.00dB] [on]
+Simple mixer control 'Master',0
+  Capabilities: pvolume pvolume-joined pswitch pswitch-joined
+  Playback channels: Mono
+  Limits: Playback 0 - 127
+  Mono: Playback 91 [72%] [-18.00dB] [on]
+RUN_A_QUIET_LEFT_OUTPUT_TO_BOTH_INPUTS
+test=bounded_real_alsa_analog_return source=Cirrus_CS4206 data=aggregate_only pcm_saved_bytes=0 output_device=hw:1,0 input_device=hw:1,0 output_channel=left
+rate=48000 output_left_tone_hz=1000 output_nominal_peak_pcm=1500 output_seconds=2 capture_seconds=6 capture_frames=288000 output_frames=96000 wall_seconds=6.011 capture_read_errors=0 playback_error=0
+window=0 channel=0 n=48000 rms_dbfs=-75.112 tone_1000hz_dbfs=-132.144 tone_amp_pcm=0.0081 peak=45 clipped=0
+window=0 channel=1 n=48000 rms_dbfs=-70.988 tone_1000hz_dbfs=-141.205 tone_amp_pcm=0.0029 peak=70 clipped=0
+window=1 channel=0 n=48000 rms_dbfs=-96.347 tone_1000hz_dbfs=-130.415 tone_amp_pcm=0.0099 peak=2 clipped=0
+window=1 channel=1 n=48000 rms_dbfs=-84.368 tone_1000hz_dbfs=-81.708 tone_amp_pcm=2.6920 peak=5 clipped=0
+window=2 channel=0 n=48000 rms_dbfs=-96.326 tone_1000hz_dbfs=-129.804 tone_amp_pcm=0.0106 peak=2 clipped=0
+window=2 channel=1 n=48000 rms_dbfs=-84.002 tone_1000hz_dbfs=-81.227 tone_amp_pcm=2.8450 peak=4 clipped=0
+window=3 channel=0 n=48000 rms_dbfs=-96.325 tone_1000hz_dbfs=-129.869 tone_amp_pcm=0.0105 peak=2 clipped=0
+window=3 channel=1 n=48000 rms_dbfs=-96.327 tone_1000hz_dbfs=-129.075 tone_amp_pcm=0.0115 peak=2 clipped=0
+window=4 channel=0 n=48000 rms_dbfs=-96.321 tone_1000hz_dbfs=-128.366 tone_amp_pcm=0.0125 peak=2 clipped=0
+window=4 channel=1 n=48000 rms_dbfs=-96.327 tone_1000hz_dbfs=-129.264 tone_amp_pcm=0.0113 peak=2 clipped=0
+window=5 channel=0 n=48000 rms_dbfs=-96.316 tone_1000hz_dbfs=-133.283 tone_amp_pcm=0.0071 peak=2 clipped=0
+window=5 channel=1 n=48000 rms_dbfs=-96.322 tone_1000hz_dbfs=-129.304 tone_amp_pcm=0.0112 peak=2 clipped=0
+input_channel=left baseline_1000hz_amp_pcm=0.0081 during_1000hz_amp_pcm=0.0106 after_1000hz_amp_pcm=0.0125 detected=0
+input_channel=right baseline_1000hz_amp_pcm=0.0029 during_1000hz_amp_pcm=2.8450 after_1000hz_amp_pcm=0.0113 detected=1
+status=RETURN_CANDIDATE_ONLY_NEEDS_SIGNAL_PATH_AND_REPEAT
+RUN_B_QUIET_RIGHT_OUTPUT_TO_BOTH_INPUTS
+test=bounded_real_alsa_analog_return source=Cirrus_CS4206 data=aggregate_only pcm_saved_bytes=0 output_device=hw:1,0 input_device=hw:1,0 output_channel=right
+rate=48000 output_left_tone_hz=1000 output_nominal_peak_pcm=1500 output_seconds=2 capture_seconds=6 capture_frames=288000 output_frames=96000 wall_seconds=6.009 capture_read_errors=0 playback_error=0
+window=0 channel=0 n=48000 rms_dbfs=-96.319 tone_1000hz_dbfs=-129.369 tone_amp_pcm=0.0111 peak=2 clipped=0
+window=0 channel=1 n=48000 rms_dbfs=-96.323 tone_1000hz_dbfs=-131.705 tone_amp_pcm=0.0085 peak=2 clipped=0
+window=1 channel=0 n=48000 rms_dbfs=-85.776 tone_1000hz_dbfs=-83.183 tone_amp_pcm=2.2715 peak=4 clipped=0
+window=1 channel=1 n=48000 rms_dbfs=-96.328 tone_1000hz_dbfs=-128.020 tone_amp_pcm=0.0130 peak=2 clipped=0
+window=2 channel=0 n=48000 rms_dbfs=-85.741 tone_1000hz_dbfs=-83.106 tone_amp_pcm=2.2915 peak=4 clipped=0
+window=2 channel=1 n=48000 rms_dbfs=-96.326 tone_1000hz_dbfs=-128.651 tone_amp_pcm=0.0121 peak=2 clipped=0
+window=3 channel=0 n=48000 rms_dbfs=-96.319 tone_1000hz_dbfs=-133.919 tone_amp_pcm=0.0066 peak=2 clipped=0
+window=3 channel=1 n=48000 rms_dbfs=-96.326 tone_1000hz_dbfs=-131.661 tone_amp_pcm=0.0086 peak=2 clipped=0
+window=4 channel=0 n=48000 rms_dbfs=-96.321 tone_1000hz_dbfs=-133.386 tone_amp_pcm=0.0070 peak=2 clipped=0
+window=4 channel=1 n=48000 rms_dbfs=-96.324 tone_1000hz_dbfs=-128.965 tone_amp_pcm=0.0117 peak=2 clipped=0
+window=5 channel=0 n=48000 rms_dbfs=-96.322 tone_1000hz_dbfs=-129.272 tone_amp_pcm=0.0113 peak=2 clipped=0
+window=5 channel=1 n=48000 rms_dbfs=-96.321 tone_1000hz_dbfs=-127.582 tone_amp_pcm=0.0137 peak=2 clipped=0
+input_channel=left baseline_1000hz_amp_pcm=0.0111 during_1000hz_amp_pcm=2.2915 after_1000hz_amp_pcm=0.0070 detected=1
+input_channel=right baseline_1000hz_amp_pcm=0.0085 during_1000hz_amp_pcm=0.0121 after_1000hz_amp_pcm=0.0117 detected=0
+status=RETURN_CANDIDATE_ONLY_NEEDS_SIGNAL_PATH_AND_REPEAT
+RUN_C_LEFT_OUTPUT_WITH_HARDWARE_MASTER_MUTED
+Simple mixer control 'Master',0
+  Capabilities: pvolume pvolume-joined pswitch pswitch-joined
+  Playback channels: Mono
+  Limits: Playback 0 - 127
+  Mono: Playback 0 [0%] [-63.50dB] [off]
+test=bounded_real_alsa_analog_return source=Cirrus_CS4206 data=aggregate_only pcm_saved_bytes=0 output_device=hw:1,0 input_device=hw:1,0 output_channel=left
+rate=48000 output_left_tone_hz=1000 output_nominal_peak_pcm=1500 output_seconds=2 capture_seconds=6 capture_frames=288000 output_frames=96000 wall_seconds=6.009 capture_read_errors=0 playback_error=0
+window=0 channel=0 n=48000 rms_dbfs=-96.320 tone_1000hz_dbfs=-129.736 tone_amp_pcm=0.0107 peak=2 clipped=0
+window=0 channel=1 n=48000 rms_dbfs=-96.322 tone_1000hz_dbfs=-132.454 tone_amp_pcm=0.0078 peak=2 clipped=0
+window=1 channel=0 n=48000 rms_dbfs=-96.316 tone_1000hz_dbfs=-129.226 tone_amp_pcm=0.0113 peak=2 clipped=0
+window=1 channel=1 n=48000 rms_dbfs=-96.325 tone_1000hz_dbfs=-129.007 tone_amp_pcm=0.0116 peak=2 clipped=0
+window=2 channel=0 n=48000 rms_dbfs=-96.321 tone_1000hz_dbfs=-136.179 tone_amp_pcm=0.0051 peak=2 clipped=0
+window=2 channel=1 n=48000 rms_dbfs=-96.322 tone_1000hz_dbfs=-128.302 tone_amp_pcm=0.0126 peak=2 clipped=0
+window=3 channel=0 n=48000 rms_dbfs=-96.318 tone_1000hz_dbfs=-133.137 tone_amp_pcm=0.0072 peak=2 clipped=0
+window=3 channel=1 n=48000 rms_dbfs=-96.323 tone_1000hz_dbfs=-127.686 tone_amp_pcm=0.0135 peak=2 clipped=0
+window=4 channel=0 n=48000 rms_dbfs=-96.318 tone_1000hz_dbfs=-131.526 tone_amp_pcm=0.0087 peak=2 clipped=0
+window=4 channel=1 n=48000 rms_dbfs=-96.317 tone_1000hz_dbfs=-127.978 tone_amp_pcm=0.0131 peak=2 clipped=0
+window=5 channel=0 n=48000 rms_dbfs=-96.319 tone_1000hz_dbfs=-132.266 tone_amp_pcm=0.0080 peak=2 clipped=0
+window=5 channel=1 n=48000 rms_dbfs=-96.322 tone_1000hz_dbfs=-128.291 tone_amp_pcm=0.0126 peak=2 clipped=0
+input_channel=left baseline_1000hz_amp_pcm=0.0107 during_1000hz_amp_pcm=0.0051 after_1000hz_amp_pcm=0.0087 detected=0
+input_channel=right baseline_1000hz_amp_pcm=0.0078 during_1000hz_amp_pcm=0.0126 after_1000hz_amp_pcm=0.0131 detected=0
+status=NO_MEASURABLE_RETURN_NO_AUDIO_FIDELITY_CLAIM
+COMPLETED no_audio_stored=1 no_blackmagic_access=1
+RESTORING_AND_VERIFYING_ORIGINAL_CONTROLS
+Simple mixer control 'Master',0
+  Capabilities: pvolume pvolume-joined pswitch pswitch-joined
+  Playback channels: Mono
+  Limits: Playback 0 - 127
+  Mono: Playback 0 [0%] [-63.50dB] [off]
+Simple mixer control 'Capture',0
+  Capabilities: cvolume cswitch
+  Capture channels: Front Left - Front Right
+  Limits: Capture 0 - 63
+  Front Left: Capture 0 [0%] [-51.00dB] [off]
+  Front Right: Capture 0 [0%] [-51.00dB] [off]
+Simple mixer control 'Master',0
+  Capabilities: pvolume pvolume-joined pswitch pswitch-joined
+  Playback channels: Mono
+  Limits: Playback 0 - 127
+  Mono: Playback 0 [0%] [-63.50dB] [off]
+Simple mixer control 'Capture',0
+  Capabilities: cvolume cswitch
+  Capture channels: Front Left - Front Right
+  Limits: Capture 0 - 63
+  Front Left: Capture 0 [0%] [-51.00dB] [off]
+  Front Right: Capture 0 [0%] [-51.00dB] [off]
